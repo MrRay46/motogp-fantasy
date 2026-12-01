@@ -2,7 +2,8 @@
   "temporada": 2027,
   "fuentes": {
     "calendario": "https://www.motogp.com/en/news/2026/01/14/enthullt-der-motogp-kalender-2027-ist-da/1092589",
-    "parrilla": "https://www.motogp.com/en/news/2026/08/26/motogp-2027-rider-line-up-the-grid-is-set/1075037"
+    "parrilla": "https://www.motogp.com/en/news/2026/08/26/motogp-2027-rider-line-up-the-grid-is-set/1075037",
+    "retiradaMarcMarquez": "https://www.motogp.com/es/news/2026/11/27/marc-marquez-annonce-sa-retraite-du-motogp/1268528"
   },
   "calendario": [
     {
@@ -276,15 +277,6 @@
       "marca": "Ducati",
       "pilotos": [
         {
-          "nombre": "Marc Márquez",
-          "idLocal2026": 1,
-          "foto": "/pilotos/marc marquez.webp",
-          "miniatura": "/pilotos miniaturas/marc marquez.png",
-          "precio": null,
-          "puntos": 0,
-          "puntosGP": 0
-        },
-        {
           "nombre": "Pedro Acosta",
           "idLocal2026": 2,
           "foto": "/pilotos/pedro acosta.webp",
@@ -548,6 +540,7 @@
     }
   ],
   "bajasParrillaTitular": [
+    1,
     3,
     4,
     9,

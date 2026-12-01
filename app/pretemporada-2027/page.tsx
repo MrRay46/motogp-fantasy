@@ -104,6 +104,9 @@ export default function Pretemporada2027() {
             <section key={equipo.equipoLocal} className="min-w-0 rounded-2xl border border-zinc-800 bg-zinc-900 p-4">
               <h3 className="font-bold">{equipo.equipoLocal}</h3>
               <p className="mb-3 text-sm text-zinc-400">{equipo.marca}</p>
+              {equipo.pilotos.length < 2 && (
+                <p className="mb-3 text-sm text-zinc-300">Plaza pendiente de confirmación</p>
+              )}
               <ul className="grid gap-2">
                 {equipo.pilotos.map((piloto) => {
                   const elegido = seleccion.includes(piloto.nombre);
