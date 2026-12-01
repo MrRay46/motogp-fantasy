@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
@@ -50,6 +51,10 @@ export default function DashboardPage() {
       <section className="max-w-6xl mx-auto px-6 py-14">
 
         <GreetingHeader />
+
+        <Link href="/pretemporada-2027" className="my-6 inline-block rounded-xl border border-orange-500 px-4 py-2 font-semibold text-orange-300 hover:bg-orange-950">
+          Pretemporada 2027
+        </Link>
 
         {/* Tarjetas superiores */}
         <section className="grid gap-6 md:grid-cols-3">

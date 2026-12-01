@@ -1,0 +1,557 @@
+{
+  "temporada": 2027,
+  "fuentes": {
+    "calendario": "https://www.motogp.com/en/news/2026/01/14/enthullt-der-motogp-kalender-2027-ist-da/1092589",
+    "parrilla": "https://www.motogp.com/en/news/2026/08/26/motogp-2027-rider-line-up-the-grid-is-set/1075037"
+  },
+  "calendario": [
+    {
+      "ronda": 1,
+      "circuito": "Buriram",
+      "fechaCarrera": "2027-03-07",
+      "idLocal2026": "chang",
+      "idCircuito": "chang",
+      "nombre": "Chang International Circuit",
+      "pais": "Thailandia",
+      "imagen": "/circuitos/thailandia.png",
+      "fechaInicioEstimada": "2027-03-05",
+      "fechaFin": "2027-03-07"
+    },
+    {
+      "ronda": 2,
+      "circuito": "Lusail",
+      "fechaCarrera": "2027-03-14",
+      "idLocal2026": "lusail",
+      "idCircuito": "lusail",
+      "nombre": "Lusail",
+      "pais": "Qatar",
+      "imagen": "/circuitos/lusail.png",
+      "fechaInicioEstimada": "2027-03-12",
+      "fechaFin": "2027-03-14"
+    },
+    {
+      "ronda": 3,
+      "circuito": "Goiânia",
+      "fechaCarrera": "2027-04-04",
+      "idLocal2026": "brasil",
+      "idCircuito": "brasil",
+      "nombre": "Ayrton Senna",
+      "pais": "Brasil",
+      "imagen": "/circuitos/brasil.png",
+      "fechaInicioEstimada": "2027-04-02",
+      "fechaFin": "2027-04-04"
+    },
+    {
+      "ronda": 4,
+      "circuito": "Buenos Aires",
+      "fechaCarrera": "2027-04-11",
+      "idLocal2026": null,
+      "idCircuito": "buenosaires",
+      "nombre": "Autódromo Oscar y Juan Gálvez",
+      "pais": "Argentina",
+      "imagen": null,
+      "fechaInicioEstimada": "2027-04-09",
+      "fechaFin": "2027-04-11"
+    },
+    {
+      "ronda": 5,
+      "circuito": "Austin",
+      "fechaCarrera": "2027-04-25",
+      "idLocal2026": "americas",
+      "idCircuito": "americas",
+      "nombre": "Circuit Of The Americas",
+      "pais": "USA",
+      "imagen": "/circuitos/usa.png",
+      "fechaInicioEstimada": "2027-04-23",
+      "fechaFin": "2027-04-25"
+    },
+    {
+      "ronda": 6,
+      "circuito": "Jerez",
+      "fechaCarrera": "2027-05-09",
+      "idLocal2026": "jerez",
+      "idCircuito": "jerez",
+      "nombre": "Circuito de Jerez - Ángel Nieto",
+      "pais": "España",
+      "imagen": "/circuitos/jerez.png",
+      "fechaInicioEstimada": "2027-05-07",
+      "fechaFin": "2027-05-09"
+    },
+    {
+      "ronda": 7,
+      "circuito": "Le Mans",
+      "fechaCarrera": "2027-05-16",
+      "idLocal2026": "lemans",
+      "idCircuito": "lemans",
+      "nombre": "Le Mans",
+      "pais": "Francia",
+      "imagen": "/circuitos/lemans.png",
+      "fechaInicioEstimada": "2027-05-14",
+      "fechaFin": "2027-05-16"
+    },
+    {
+      "ronda": 8,
+      "circuito": "Mugello",
+      "fechaCarrera": "2027-05-30",
+      "idLocal2026": "mugello",
+      "idCircuito": "mugello",
+      "nombre": "Mugello",
+      "pais": "Italia",
+      "imagen": "/circuitos/mugello.png",
+      "fechaInicioEstimada": "2027-05-28",
+      "fechaFin": "2027-05-30"
+    },
+    {
+      "ronda": 9,
+      "circuito": "Barcelona",
+      "fechaCarrera": "2027-06-13",
+      "idLocal2026": "catalunya",
+      "idCircuito": "catalunya",
+      "nombre": "Circuit de Barcelona-Catalunya",
+      "pais": "España",
+      "imagen": "/circuitos/catalunya.png",
+      "fechaInicioEstimada": "2027-06-11",
+      "fechaFin": "2027-06-13"
+    },
+    {
+      "ronda": 10,
+      "circuito": "Assen",
+      "fechaCarrera": "2027-06-27",
+      "idLocal2026": "assen",
+      "idCircuito": "assen",
+      "nombre": "TT Circuit Assen",
+      "pais": "Holanda",
+      "imagen": "/circuitos/assen.png",
+      "fechaInicioEstimada": "2027-06-25",
+      "fechaFin": "2027-06-27"
+    },
+    {
+      "ronda": 11,
+      "circuito": "Sachsenring",
+      "fechaCarrera": "2027-07-11",
+      "idLocal2026": "Sachsenring",
+      "idCircuito": "Sachsenring",
+      "nombre": "Sachsenring",
+      "pais": "Alemania",
+      "imagen": "/circuitos/sachsenring.png",
+      "fechaInicioEstimada": "2027-07-09",
+      "fechaFin": "2027-07-11"
+    },
+    {
+      "ronda": 12,
+      "circuito": "Brno",
+      "fechaCarrera": "2027-07-18",
+      "idLocal2026": "brno",
+      "idCircuito": "brno",
+      "nombre": "Automotodrom Brno",
+      "pais": "Republica Checa",
+      "imagen": "/circuitos/republicacheca.png",
+      "fechaInicioEstimada": "2027-07-16",
+      "fechaFin": "2027-07-18"
+    },
+    {
+      "ronda": 13,
+      "circuito": "Silverstone",
+      "fechaCarrera": "2027-08-15",
+      "idLocal2026": "silverstone",
+      "idCircuito": "silverstone",
+      "nombre": "silverstone circuit",
+      "pais": "Gran Bretaña",
+      "imagen": "/circuitos/Silverstone.png",
+      "fechaInicioEstimada": "2027-08-13",
+      "fechaFin": "2027-08-15"
+    },
+    {
+      "ronda": 14,
+      "circuito": "Spielberg",
+      "fechaCarrera": "2027-08-29",
+      "idLocal2026": "spielberg",
+      "idCircuito": "spielberg",
+      "nombre": "Red Bull Ring - Spielberg",
+      "pais": "Austria",
+      "imagen": "/circuitos/austria.png",
+      "fechaInicioEstimada": "2027-08-27",
+      "fechaFin": "2027-08-29"
+    },
+    {
+      "ronda": 15,
+      "circuito": "Misano",
+      "fechaCarrera": "2027-09-12",
+      "idLocal2026": "misano",
+      "idCircuito": "misano",
+      "nombre": "Misano World Circuit Marco Simoncelli",
+      "pais": "Misano",
+      "imagen": "/circuitos/misano.png",
+      "fechaInicioEstimada": "2027-09-10",
+      "fechaFin": "2027-09-12"
+    },
+    {
+      "ronda": 16,
+      "circuito": "MotorLand Aragón",
+      "fechaCarrera": "2027-09-19",
+      "idLocal2026": "Aragon",
+      "idCircuito": "Aragon",
+      "nombre": "MotorLand Aragón",
+      "pais": "España",
+      "imagen": "/circuitos/Aragon.png",
+      "fechaInicioEstimada": "2027-09-17",
+      "fechaFin": "2027-09-19"
+    },
+    {
+      "ronda": 17,
+      "circuito": "Portimão",
+      "fechaCarrera": "2027-10-03",
+      "idLocal2026": "algarve",
+      "idCircuito": "algarve",
+      "nombre": "Autódromo Internacional do Algarve",
+      "pais": "Portugal",
+      "imagen": "/circuitos/portugal.png",
+      "fechaInicioEstimada": "2027-10-01",
+      "fechaFin": "2027-10-03"
+    },
+    {
+      "ronda": 18,
+      "circuito": "Motegi",
+      "fechaCarrera": "2027-10-17",
+      "idLocal2026": "motegi",
+      "idCircuito": "motegi",
+      "nombre": "Mobility Resort Motegi",
+      "pais": "Japon",
+      "imagen": "/circuitos/motegi.png",
+      "fechaInicioEstimada": "2027-10-15",
+      "fechaFin": "2027-10-17"
+    },
+    {
+      "ronda": 19,
+      "circuito": "Sepang",
+      "fechaCarrera": "2027-10-24",
+      "idLocal2026": "sepang",
+      "idCircuito": "sepang",
+      "nombre": "Sepang",
+      "pais": "Malasia",
+      "imagen": "/circuitos/sepang.png",
+      "fechaInicioEstimada": "2027-10-22",
+      "fechaFin": "2027-10-24"
+    },
+    {
+      "ronda": 20,
+      "circuito": "Mandalika",
+      "fechaCarrera": "2027-10-31",
+      "idLocal2026": "mandalika",
+      "idCircuito": "mandalika",
+      "nombre": "Pertamina Mandalika",
+      "pais": "Indonesia",
+      "imagen": "/circuitos/indonesia.png",
+      "fechaInicioEstimada": "2027-10-29",
+      "fechaFin": "2027-10-31"
+    },
+    {
+      "ronda": 21,
+      "circuito": "Adelaide",
+      "fechaCarrera": "2027-11-14",
+      "idLocal2026": null,
+      "idCircuito": "adelaide",
+      "nombre": "Adelaide Street Circuit",
+      "pais": "Australia",
+      "imagen": null,
+      "fechaInicioEstimada": "2027-11-12",
+      "fechaFin": "2027-11-14"
+    },
+    {
+      "ronda": 22,
+      "circuito": "Cheste",
+      "fechaCarrera": "2027-11-28",
+      "idLocal2026": "cheste",
+      "idCircuito": "cheste",
+      "nombre": "Circuit Ricardo Tormo",
+      "pais": "España",
+      "imagen": "/circuitos/cheste.png",
+      "fechaInicioEstimada": "2027-11-26",
+      "fechaFin": "2027-11-28"
+    }
+  ],
+  "equipos": [
+    {
+      "equipoLocal": "Lenovo Team",
+      "marca": "Ducati",
+      "pilotos": [
+        {
+          "nombre": "Marc Márquez",
+          "idLocal2026": 1,
+          "foto": "/pilotos/marc marquez.webp",
+          "miniatura": "/pilotos miniaturas/marc marquez.png",
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        },
+        {
+          "nombre": "Pedro Acosta",
+          "idLocal2026": 2,
+          "foto": "/pilotos/pedro acosta.webp",
+          "miniatura": "/pilotos miniaturas/pedro acosta.png",
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        }
+      ],
+      "logoEquipo": "/equipos/ducati lenovo.webp"
+    },
+    {
+      "equipoLocal": "Aprilia Racing",
+      "marca": "Aprilia",
+      "pilotos": [
+        {
+          "nombre": "Marco Bezzecchi",
+          "idLocal2026": 19,
+          "foto": "/pilotos/marco bezzecchi.webp",
+          "miniatura": "/pilotos miniaturas/marco bezzecchi.png",
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        },
+        {
+          "nombre": "Francesco Bagnaia",
+          "idLocal2026": 21,
+          "foto": "/pilotos/francesco bagnaia.webp",
+          "miniatura": "/pilotos miniaturas/francesco bagnaia.png",
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        }
+      ],
+      "logoEquipo": "/equipos/Aprilia racing.png"
+    },
+    {
+      "equipoLocal": "Monster Energy",
+      "marca": "Yamaha",
+      "pilotos": [
+        {
+          "nombre": "Jorge Martín",
+          "idLocal2026": 12,
+          "foto": "/pilotos/jorge martin.webp",
+          "miniatura": "/pilotos miniaturas/jorge martin.png",
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        },
+        {
+          "nombre": "Ai Ogura",
+          "idLocal2026": 7,
+          "foto": "/pilotos/ai ogura.webp",
+          "miniatura": "/pilotos miniaturas/ai ogura.png",
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        }
+      ],
+      "logoEquipo": "/equipos/Monster Energy Yamaha.png"
+    },
+    {
+      "equipoLocal": "BK8 Gresini Racing",
+      "marca": "Ducati",
+      "pilotos": [
+        {
+          "nombre": "Joan Mir",
+          "idLocal2026": 10,
+          "foto": "/pilotos/joan mir.webp",
+          "miniatura": "/pilotos miniaturas/joan mir.png",
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        },
+        {
+          "nombre": "Daniel Holgado",
+          "idLocal2026": null,
+          "foto": null,
+          "miniatura": null,
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        }
+      ],
+      "logoEquipo": "/equipos/BK8 Gresini Racing MotoGP.png"
+    },
+    {
+      "equipoLocal": "Red Bull Factory Racing",
+      "marca": "KTM",
+      "pilotos": [
+        {
+          "nombre": "Álex Márquez",
+          "idLocal2026": 13,
+          "foto": "/pilotos/alex marquez.webp",
+          "miniatura": "/pilotos miniaturas/alex marquez.png",
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        },
+        {
+          "nombre": "Fabio Di Giannantonio",
+          "idLocal2026": 17,
+          "foto": "/pilotos/fabio digiannantonio.webp",
+          "miniatura": "/pilotos miniaturas/fabio digiannantonio.png",
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        }
+      ],
+      "logoEquipo": "/equipos/Red Bull KTM Factory Racing.png"
+    },
+    {
+      "equipoLocal": "HRC Castrol",
+      "marca": "Honda",
+      "pilotos": [
+        {
+          "nombre": "Fabio Quartararo",
+          "idLocal2026": 6,
+          "foto": "/pilotos/fabio quartararo.webp",
+          "miniatura": "/pilotos miniaturas/fabio quartararo.png",
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        },
+        {
+          "nombre": "Diogo Moreira",
+          "idLocal2026": 8,
+          "foto": "/pilotos/diogo moreira.webp",
+          "miniatura": "/pilotos miniaturas/diogo moreira.png",
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        }
+      ],
+      "logoEquipo": "/equipos/Honda HRC Castrol.png"
+    },
+    {
+      "equipoLocal": "LCR",
+      "marca": "Honda",
+      "pilotos": [
+        {
+          "nombre": "Johann Zarco",
+          "idLocal2026": 22,
+          "foto": "/pilotos/johann zarco.webp",
+          "miniatura": "/pilotos miniaturas/johann zarco.png",
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        },
+        {
+          "nombre": "David Alonso",
+          "idLocal2026": null,
+          "foto": null,
+          "miniatura": null,
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        }
+      ],
+      "logoEquipo": "/equipos/CASTROL Honda LCR.png"
+    },
+    {
+      "equipoLocal": "Trackhouse Team",
+      "marca": "Aprilia",
+      "pilotos": [
+        {
+          "nombre": "Raúl Fernández",
+          "idLocal2026": 16,
+          "foto": "/pilotos/raul fernandez.webp",
+          "miniatura": "/pilotos miniaturas/raul fernandez.png",
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        },
+        {
+          "nombre": "Enea Bastianini",
+          "idLocal2026": 20,
+          "foto": "/pilotos/enea bastianini.webp",
+          "miniatura": "/pilotos miniaturas/enea bastianini.png",
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        }
+      ],
+      "logoEquipo": "/equipos/Trackhouse MotoGP Team.png"
+    },
+    {
+      "equipoLocal": "Red Bull Tech3",
+      "marca": "KTM",
+      "pilotos": [
+        {
+          "nombre": "Luca Marini",
+          "idLocal2026": 15,
+          "foto": "/pilotos/luca marini.webp",
+          "miniatura": "/pilotos miniaturas/luca marini.png",
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        },
+        {
+          "nombre": "Senna Agius",
+          "idLocal2026": null,
+          "foto": null,
+          "miniatura": null,
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        }
+      ],
+      "logoEquipo": "/equipos/red bull ktm tech3.png"
+    },
+    {
+      "equipoLocal": "VR46 Racing",
+      "marca": "Ducati",
+      "pilotos": [
+        {
+          "nombre": "Fermín Aldeguer",
+          "idLocal2026": 14,
+          "foto": "/pilotos/fermin aldeguer.webp",
+          "miniatura": "/pilotos miniaturas/fermin aldeguer.png",
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        },
+        {
+          "nombre": "Nicolò Bulega",
+          "idLocal2026": null,
+          "foto": null,
+          "miniatura": null,
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        }
+      ],
+      "logoEquipo": "/equipos/Pertamina Enduro VR46 Racing Team.png"
+    },
+    {
+      "equipoLocal": "Prima Pramac",
+      "marca": "Yamaha",
+      "pilotos": [
+        {
+          "nombre": "Toprak Razgatlıoğlu",
+          "idLocal2026": 5,
+          "foto": "/pilotos/toprak razgatlioglu.webp",
+          "miniatura": "/pilotos miniaturas/toprak razgatlioglu.png",
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        },
+        {
+          "nombre": "Izan Guevara",
+          "idLocal2026": null,
+          "foto": null,
+          "miniatura": null,
+          "precio": null,
+          "puntos": 0,
+          "puntosGP": 0
+        }
+      ],
+      "logoEquipo": "/equipos/prima pramac yamaha.webp"
+    }
+  ],
+  "bajasParrillaTitular": [
+    3,
+    4,
+    9,
+    11,
+    18
+  ]
+}
