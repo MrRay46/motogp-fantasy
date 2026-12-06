@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import AppLayout from "@/components/layout/AppLayout";
 
 import FantasyRanking from "@/components/liga/FantasyRanking";
-import HistorialLiga from "@/components/liga/HistorialLiga";
 import GPHighlights from "@/components/liga/GPHighlights";
 import RidersRanking from "@/components/liga/RidersRanking";
 import ConstructorsRanking from "@/components/liga/ConstructorsRanking";
@@ -60,10 +59,7 @@ export default function LigaPage() {
         {/* ---------------------------------- */}
 
         {tieneLiga && (
-          <>
-            <FantasyRanking />
-            <HistorialLiga />
-          </>
+          <FantasyRanking />
         )}
 
         {/* ---------------------------------- */}

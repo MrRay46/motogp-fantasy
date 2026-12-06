@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import HistorialPersonal from "@/components/perfil/HistorialPersonal";
 import AppLayout from "@/components/layout/AppLayout";
 import { supabase } from "@/lib/supabase";
 
@@ -132,6 +133,8 @@ export default function PerfilPage() {
           {jugadorActual}
         </p>
       )}
+
+      <HistorialPersonal />
 
       <p className="mb-8 text-xl text-zinc-400">
         Selecciona tu avatar

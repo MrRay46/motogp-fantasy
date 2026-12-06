@@ -87,6 +87,43 @@ export async function GET(request: Request) {
 
     const url = new URL(request.url);
 
+    if (url.searchParams.get("vista") === "historial") {
+      const { data: archivos, error } = await supabaseAdmin
+        .from("historial_clasificaciones")
+        .select("liga_id, temporada, ranking")
+        .contains("ranking", JSON.stringify([{ id: usuario.id }]))
+        .order("temporada", { ascending: false })
+        .order("liga_id");
+
+      if (error) {
+        console.error("Error obteniendo el historial personal:", error);
+        return NextResponse.json({ error: "No se pudo cargar el historial." }, { status: 500 });
+      }
+
+      if (!archivos?.length) return NextResponse.json({ historial: [] });
+
+      const { data: ligas, error: errorLigas } = await supabaseAdmin
+        .from("ligas")
+        .select("id, nombre")
+        .in("id", [...new Set(archivos.map(({ liga_id }) => liga_id))]);
+
+      if (errorLigas) {
+        console.error("Error obteniendo los nombres de liga:", errorLigas);
+        return NextResponse.json({ error: "No se pudo cargar el historial." }, { status: 500 });
+      }
+
+      const nombres = new Map(ligas.map(({ id, nombre }) => [id, nombre]));
+      const historial = archivos.flatMap(({ liga_id, temporada, ranking }) => {
+        const resultado = (ranking as { id: number; posicion: number }[])
+          .find(({ id }) => id === usuario.id);
+        return resultado ? [{
+          temporada, ligaId: liga_id, liga: nombres.get(liga_id) ?? `Liga ${liga_id}`,
+          posicion: resultado.posicion,
+        }] : [];
+      });
+      return NextResponse.json({ historial });
+    }
+
     const ligaIdParam =
       url.searchParams.get("liga_id");
 
@@ -135,21 +172,6 @@ export async function GET(request: Request) {
         { error: "No perteneces a esta liga." },
         { status: 403 }
       );
-    }
-
-    if (url.searchParams.get("vista") === "historial") {
-      const { data: historial, error } = await supabaseAdmin
-        .from("historial_clasificaciones")
-        .select("temporada, ranking")
-        .eq("liga_id", ligaId)
-        .order("temporada", { ascending: false });
-
-      if (error) {
-        console.error("Error obteniendo el historial de liga:", error);
-        return NextResponse.json({ error: "No se pudo cargar el historial." }, { status: 500 });
-      }
-
-      return NextResponse.json({ historial });
     }
 
     // --------------------------------------------------
