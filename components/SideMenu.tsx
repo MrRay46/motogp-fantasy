@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { UserRound } from "lucide-react";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
@@ -87,6 +89,15 @@ export default function SideMenu({
         <div className="h-full overflow-y-auto p-6">
           <div className="space-y-6">
             <UserCard />
+
+            <Link
+              href="/perfil"
+              onClick={onClose}
+              className="flex items-center gap-3 rounded-2xl border border-zinc-700 bg-zinc-800 px-5 py-4 text-lg font-bold text-white transition hover:border-orange-500 hover:bg-zinc-700"
+            >
+              <UserRound size={20} aria-hidden="true" />
+              Mi perfil
+            </Link>
 
             <LeagueCard />
 
