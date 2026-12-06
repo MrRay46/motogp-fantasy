@@ -137,7 +137,23 @@ export async function GET(request: Request) {
       );
     }
 
+    if (url.searchParams.get("vista") === "historial") {
+      const { data: historial, error } = await supabaseAdmin
+        .from("historial_clasificaciones")
+        .select("temporada, ranking")
+        .eq("liga_id", ligaId)
+        .order("temporada", { ascending: false });
+
+      if (error) {
+        console.error("Error obteniendo el historial de liga:", error);
+        return NextResponse.json({ error: "No se pudo cargar el historial." }, { status: 500 });
+      }
+
+      return NextResponse.json({ historial });
+    }
+
     // --------------------------------------------------
+
     // OBTENER MIEMBROS DE LA LIGA
     // --------------------------------------------------
 
