@@ -281,7 +281,7 @@
           "idLocal2026": 2,
           "foto": "/pilotos/pedro acosta.webp",
           "miniatura": "/pilotos miniaturas/pedro acosta.png",
-          "precio": null,
+          "precio": 43,
           "puntos": 0,
           "puntosGP": 0
         }
@@ -297,7 +297,7 @@
           "idLocal2026": 19,
           "foto": "/pilotos/marco bezzecchi.webp",
           "miniatura": "/pilotos miniaturas/marco bezzecchi.png",
-          "precio": null,
+          "precio": 44,
           "puntos": 0,
           "puntosGP": 0
         },
@@ -306,7 +306,7 @@
           "idLocal2026": 21,
           "foto": "/pilotos/francesco bagnaia.webp",
           "miniatura": "/pilotos miniaturas/francesco bagnaia.png",
-          "precio": null,
+          "precio": 29,
           "puntos": 0,
           "puntosGP": 0
         }
@@ -322,7 +322,7 @@
           "idLocal2026": 12,
           "foto": "/pilotos/jorge martin.webp",
           "miniatura": "/pilotos miniaturas/jorge martin.png",
-          "precio": null,
+          "precio": 37,
           "puntos": 0,
           "puntosGP": 0
         },
@@ -331,7 +331,7 @@
           "idLocal2026": 7,
           "foto": "/pilotos/ai ogura.webp",
           "miniatura": "/pilotos miniaturas/ai ogura.png",
-          "precio": null,
+          "precio": 30,
           "puntos": 0,
           "puntosGP": 0
         }
@@ -347,7 +347,7 @@
           "idLocal2026": 10,
           "foto": "/pilotos/joan mir.webp",
           "miniatura": "/pilotos miniaturas/joan mir.png",
-          "precio": null,
+          "precio": 17,
           "puntos": 0,
           "puntosGP": 0
         },
@@ -356,7 +356,7 @@
           "idLocal2026": null,
           "foto": null,
           "miniatura": null,
-          "precio": null,
+          "precio": 14,
           "puntos": 0,
           "puntosGP": 0
         }
@@ -372,7 +372,7 @@
           "idLocal2026": 13,
           "foto": "/pilotos/alex marquez.webp",
           "miniatura": "/pilotos miniaturas/alex marquez.png",
-          "precio": null,
+          "precio": 28,
           "puntos": 0,
           "puntosGP": 0
         },
@@ -381,7 +381,7 @@
           "idLocal2026": 17,
           "foto": "/pilotos/fabio digiannantonio.webp",
           "miniatura": "/pilotos miniaturas/fabio digiannantonio.png",
-          "precio": null,
+          "precio": 32,
           "puntos": 0,
           "puntosGP": 0
         }
@@ -397,7 +397,7 @@
           "idLocal2026": 6,
           "foto": "/pilotos/fabio quartararo.webp",
           "miniatura": "/pilotos miniaturas/fabio quartararo.png",
-          "precio": null,
+          "precio": 21,
           "puntos": 0,
           "puntosGP": 0
         },
@@ -406,7 +406,7 @@
           "idLocal2026": 8,
           "foto": "/pilotos/diogo moreira.webp",
           "miniatura": "/pilotos miniaturas/diogo moreira.png",
-          "precio": null,
+          "precio": 18,
           "puntos": 0,
           "puntosGP": 0
         }
@@ -422,7 +422,7 @@
           "idLocal2026": 22,
           "foto": "/pilotos/johann zarco.webp",
           "miniatura": "/pilotos miniaturas/johann zarco.png",
-          "precio": null,
+          "precio": 16,
           "puntos": 0,
           "puntosGP": 0
         },
@@ -431,7 +431,7 @@
           "idLocal2026": null,
           "foto": null,
           "miniatura": null,
-          "precio": null,
+          "precio": 13,
           "puntos": 0,
           "puntosGP": 0
         }
@@ -447,7 +447,7 @@
           "idLocal2026": 16,
           "foto": "/pilotos/raul fernandez.webp",
           "miniatura": "/pilotos miniaturas/raul fernandez.png",
-          "precio": null,
+          "precio": 34,
           "puntos": 0,
           "puntosGP": 0
         },
@@ -456,7 +456,7 @@
           "idLocal2026": 20,
           "foto": "/pilotos/enea bastianini.webp",
           "miniatura": "/pilotos miniaturas/enea bastianini.png",
-          "precio": null,
+          "precio": 24,
           "puntos": 0,
           "puntosGP": 0
         }
@@ -472,7 +472,7 @@
           "idLocal2026": 15,
           "foto": "/pilotos/luca marini.webp",
           "miniatura": "/pilotos miniaturas/luca marini.png",
-          "precio": null,
+          "precio": 20,
           "puntos": 0,
           "puntosGP": 0
         },
@@ -481,7 +481,7 @@
           "idLocal2026": null,
           "foto": null,
           "miniatura": null,
-          "precio": null,
+          "precio": 13,
           "puntos": 0,
           "puntosGP": 0
         }
@@ -497,7 +497,7 @@
           "idLocal2026": 14,
           "foto": "/pilotos/fermin aldeguer.webp",
           "miniatura": "/pilotos miniaturas/fermin aldeguer.png",
-          "precio": null,
+          "precio": 22,
           "puntos": 0,
           "puntosGP": 0
         },
@@ -506,7 +506,7 @@
           "idLocal2026": null,
           "foto": null,
           "miniatura": null,
-          "precio": null,
+          "precio": 17,
           "puntos": 0,
           "puntosGP": 0
         }
@@ -522,7 +522,7 @@
           "idLocal2026": 5,
           "foto": "/pilotos/toprak razgatlioglu.webp",
           "miniatura": "/pilotos miniaturas/toprak razgatlioglu.png",
-          "precio": null,
+          "precio": 12,
           "puntos": 0,
           "puntosGP": 0
         },
@@ -531,7 +531,7 @@
           "idLocal2026": null,
           "foto": null,
           "miniatura": null,
-          "precio": null,
+          "precio": 15,
           "puntos": 0,
           "puntosGP": 0
         }

@@ -8,7 +8,7 @@ import temporada from "@/data/temporada-2027.json";
 const claveBorrador = "rayongrid:pretemporada:2027";
 const limitePilotos = 6;
 const pilotos = temporada.equipos.flatMap((equipo) => equipo.pilotos);
-const nombresValidos = new Set(pilotos.map((piloto) => piloto.nombre));
+const preciosPorPiloto = new Map(pilotos.map((piloto) => [piloto.nombre, piloto.precio]));
 const fechaCarrera = new Intl.DateTimeFormat("es-ES", {
   day: "numeric",
   month: "long",
@@ -20,7 +20,7 @@ function leerBorrador(): string[] {
     const guardado: unknown = JSON.parse(localStorage.getItem(claveBorrador) ?? "[]");
     if (Array.isArray(guardado)) {
       return [...new Set(guardado.filter(
-        (nombre): nombre is string => typeof nombre === "string" && nombresValidos.has(nombre)
+        (nombre): nombre is string => typeof nombre === "string" && preciosPorPiloto.has(nombre)
       ))].slice(0, limitePilotos);
     }
   } catch {
@@ -32,6 +32,7 @@ function leerBorrador(): string[] {
 export default function Pretemporada2027() {
   const [seleccion, setSeleccion] = useState<string[]>([]);
   const [mensaje, setMensaje] = useState("");
+  const subtotal = seleccion.reduce((total, nombre) => total + (preciosPorPiloto.get(nombre) ?? 0), 0);
 
   function recuperarBorrador() {
     const borrador = leerBorrador();
@@ -76,11 +77,12 @@ export default function Pretemporada2027() {
         <h2 id="titulo-equipo" className="text-2xl font-bold">Prepara tu equipo</h2>
         <p className="mt-2 text-zinc-300">
           Elige hasta seis pilotos. El borrador se guarda en este navegador.
-          Los precios de 2027 están pendientes y la selección no se inscribe en ninguna liga.
+          El subtotal solo incluye pilotos. La selección no se inscribe en ninguna liga.
         </p>
 
         <div className="my-5 rounded-2xl border border-zinc-700 bg-zinc-900 p-4">
           <p className="font-semibold">{seleccion.length} de {limitePilotos} pilotos elegidos</p>
+          <p className="mt-1 text-sm text-zinc-300">Subtotal de pilotos: {subtotal} M</p>
           {seleccion.length > 0 && (
             <ul className="mt-2 flex flex-wrap gap-2">
               {seleccion.map((nombre) => (
@@ -124,7 +126,8 @@ export default function Pretemporada2027() {
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={piloto.miniatura} alt="" width={40} height={40} loading="lazy" className="size-10 shrink-0 object-contain" />
                         )}
-                        <span className="min-w-0 wrap-break-word">{piloto.nombre}</span>
+                        <span className="min-w-0 flex-1 wrap-break-word">{piloto.nombre}</span>
+                        <span className="shrink-0 text-sm font-semibold text-orange-300">{piloto.precio} M</span>
                       </label>
                     </li>
                   );
