@@ -7,10 +7,8 @@ import { supabase } from "@/lib/supabase";
 
 import AppLayout from "@/components/layout/AppLayout";
 import GreetingHeader from "@/components/dashboard/GreetingHeader";
-import NextGPCard from "@/components/dashboard/NextGPCard";
+import ResumenTemporada from "@/components/dashboard/ResumenTemporada";
 import PaddockFeed from "@/components/dashboard/PaddockFeed";
-import WinnerCard from "@/components/dashboard/WinnerCard";
-import PerformanceCard from "@/components/dashboard/PerformanceCard";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -48,7 +46,7 @@ export default function DashboardPage() {
 
   return (
     <AppLayout>
-      <section className="max-w-6xl mx-auto px-6 py-14">
+      <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
 
         <GreetingHeader />
 
@@ -56,19 +54,7 @@ export default function DashboardPage() {
           Pretemporada 2027
         </Link>
 
-        {/* Tarjetas superiores */}
-        <section className="grid gap-6 md:grid-cols-3">
-
-          {/* Rendimiento */}
-          <PerformanceCard />
-
-          {/* Ganador del GP */}
-          <WinnerCard />
-
-          {/* Próximo GP */}
-          <NextGPCard />
-
-        </section>
+        <ResumenTemporada />
 
         {/* PADDOCK */}
         <section className="mt-12">

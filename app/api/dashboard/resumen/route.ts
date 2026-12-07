@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { temporadaActiva } from "@/data/temporada-activa";
+import type { Podio, ResultadoFinal } from "@/types/podio";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 
 export async function GET(request: Request) {
@@ -49,8 +51,10 @@ export async function GET(request: Request) {
     }
 
     const ligaId = usuario.liga_actual_id;
+    const vistaPodio = new URL(request.url).searchParams.get("vista") === "podio";
 
     if (!ligaId) {
+      if (vistaPodio) return NextResponse.json({ podio: null });
       return NextResponse.json({
         rendimiento: null,
         ganador: null,
@@ -78,6 +82,34 @@ export async function GET(request: Request) {
         { error: "No perteneces a tu liga seleccionada." },
         { status: 403 }
       );
+    }
+
+    if (vistaPodio) {
+      const { data: archivo, error } = await supabaseAdmin
+        .from("historial_clasificaciones")
+        .select("ranking")
+        .eq("liga_id", ligaId)
+        .eq("temporada", temporadaActiva)
+        .maybeSingle();
+      if (error) throw error;
+
+      const ranking = (archivo?.ranking ?? []) as ResultadoFinal[];
+      const primeros = ranking.slice(0, 3);
+      if (!primeros.length) return NextResponse.json({ podio: null });
+
+      const { data: perfiles, error: errorPerfiles } = await supabaseAdmin
+        .from("usuarios").select("id, avatar").in("id", primeros.map(({ id }) => id));
+      if (errorPerfiles) throw error;
+      const avatares = new Map(perfiles.map(({ id, avatar }) => [id, avatar]));
+      const podio: Podio = {
+        temporada: temporadaActiva,
+        jugadores: primeros.map((jugador) => ({
+          ...jugador,
+          avatar: avatares.get(jugador.id) ?? null,
+        })),
+        resultadoPersonal: ranking.find(({ id }) => id === usuario.id) ?? null,
+      };
+      return NextResponse.json({ podio });
     }
 
     const { data: rendimiento, error: rendimientoError } =
