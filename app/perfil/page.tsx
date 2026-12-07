@@ -19,6 +19,7 @@ const avatars = [
   "avatar11.png",
   "avatar12.png",
   "avatar13.png",
+  "avatar14.png",
 ];
 
 export default function PerfilPage() {

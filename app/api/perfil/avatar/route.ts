@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 
 const avataresPermitidos = new Set(
-  Array.from({ length: 13 }, (_, i) => `avatar${i + 1}.png`)
+  Array.from({ length: 14 }, (_, i) => `avatar${i + 1}.png`)
 );
 
 export async function POST(request: Request) {
