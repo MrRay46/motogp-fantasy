@@ -1,5 +1,6 @@
 "use client";
 
+import GuiaInstalacion from "@/components/ui/GuiaInstalacion";
 import { useState } from "react";
 
 import PageHeader from "@/components/ui/PageHeader";
@@ -134,6 +135,8 @@ export default function LoginPage() {
           Crear cuenta
         </button>
       </div>
+
+      <GuiaInstalacion />
 
       <p className="mt-10 text-xs text-zinc-600">v0.9 Alpha</p>
     </main>

@@ -1,5 +1,6 @@
 "use client";
 
+import GuiaInstalacion from "@/components/ui/GuiaInstalacion";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
@@ -60,6 +61,8 @@ export default function Home() {
         <Link href="/pretemporada-2027" className="my-6 inline-block rounded-xl border border-orange-500 px-4 py-2 font-semibold text-orange-300 hover:bg-orange-950">
           Pretemporada 2027
         </Link>
+
+      <GuiaInstalacion />
 
       <Divider />
 
