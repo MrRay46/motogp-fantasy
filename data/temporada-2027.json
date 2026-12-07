@@ -50,7 +50,7 @@
       "idCircuito": "buenosaires",
       "nombre": "Autódromo Oscar y Juan Gálvez",
       "pais": "Argentina",
-      "imagen": null,
+      "imagen": "/circuitos/buenosaires.png",
       "fechaInicioEstimada": "2027-04-09",
       "fechaFin": "2027-04-11"
     },
@@ -254,7 +254,7 @@
       "idCircuito": "adelaide",
       "nombre": "Adelaide Street Circuit",
       "pais": "Australia",
-      "imagen": null,
+      "imagen": "/circuitos/adelaide.png",
       "fechaInicioEstimada": "2027-11-12",
       "fechaFin": "2027-11-14"
     },
