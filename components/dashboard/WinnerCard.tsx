@@ -1,5 +1,6 @@
 "use client";
 
+import ImagenAvatar from "@/components/perfil/ImagenAvatar";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import StatCard from "./StatCard";
@@ -65,8 +66,8 @@ export default function WinnerCard() {
           {ganador.puntos} pts
         </p>
 
-        <img
-          src={`/avatars/${ganador.avatar}`}
+        <ImagenAvatar
+          avatar={ganador.avatar}
           alt={ganador.usuario}
           className="mt-8 h-24 w-24 rounded-full border-4 border-yellow-400 object-cover shadow-lg"
         />

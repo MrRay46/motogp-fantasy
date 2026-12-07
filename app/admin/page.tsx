@@ -1,5 +1,6 @@
 "use client";
 
+import ImagenAvatar from "@/components/perfil/ImagenAvatar";
 import AppLayout from "@/components/layout/AppLayout";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
@@ -387,8 +388,8 @@ export default function AdminPage() {
                 className="bg-zinc-800 rounded-2xl p-4 flex items-center justify-between"
               >
                 <div className="flex items-center gap-4">
-                  <img
-                    src={`/avatars/${participante.avatar}`}
+                  <ImagenAvatar
+                    avatar={participante.avatar}
                     alt={participante.usuario}
                     className="w-14 h-14 rounded-full border border-zinc-700"
                   />

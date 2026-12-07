@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { avataresCatalogo, avatarPredeterminado } from "@/lib/avatares";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 
 export async function POST(request: Request) {
@@ -24,11 +25,8 @@ export async function POST(request: Request) {
         ? body.password
         : "";
 
-    const avatar =
-      typeof body.avatar === "string" &&
-      body.avatar.trim()
-        ? body.avatar.trim()
-        : "avatar1.png";
+    const avatarSolicitado = typeof body.avatar === "string" ? body.avatar.trim() : "";
+    const avatar = avataresCatalogo.includes(avatarSolicitado) ? avatarSolicitado : avatarPredeterminado;
 
     // -----------------------------------------
     // 2. Validaciones básicas

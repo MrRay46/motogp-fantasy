@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 
+import ImagenAvatar from "@/components/perfil/ImagenAvatar";
 import FantasyTeamCard from "./FantasyTeamCard";
 
 import {
@@ -56,13 +56,10 @@ export default function FantasyRankingRow({
         {/* Avatar */}
 
         <div className="mx-3">
-          <Image
-            src={`/avatars/${jugador.avatar}`}
+          <ImagenAvatar
+            avatar={jugador.avatar}
             alt={jugador.usuario}
-            width={40}
-            height={40}
-            className="rounded-full"
-            priority={jugador.posicion <= 3}
+            className="size-10 rounded-full object-cover"
           />
         </div>
 

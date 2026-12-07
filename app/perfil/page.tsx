@@ -2,29 +2,15 @@
 
 import { useEffect, useState } from "react";
 import HistorialPersonal from "@/components/perfil/HistorialPersonal";
+import ImagenAvatar from "@/components/perfil/ImagenAvatar";
+import SubirAvatar from "@/components/perfil/SubirAvatar";
+import { avataresCatalogo as avatars, avatarPredeterminado } from "@/lib/avatares";
 import AppLayout from "@/components/layout/AppLayout";
 import { supabase } from "@/lib/supabase";
 
-const avatars = [
-  "avatar1.png",
-  "avatar2.png",
-  "avatar3.png",
-  "avatar4.png",
-  "avatar5.png",
-  "avatar6.png",
-  "avatar7.png",
-  "avatar8.png",
-  "avatar9.png",
-  "avatar10.png",
-  "avatar11.png",
-  "avatar12.png",
-  "avatar13.png",
-  "avatar14.png",
-];
-
 export default function PerfilPage() {
   const [avatarSeleccionado, setAvatarSeleccionado] =
-    useState("avatar1.png");
+    useState(avatarPredeterminado);
 
   const [jugadorActual, setJugadorActual] =
     useState("");
@@ -46,8 +32,7 @@ export default function PerfilPage() {
       }
 
       if (
-        typeof sesion.avatar === "string" &&
-        avatars.includes(sesion.avatar)
+        typeof sesion.avatar === "string"
       ) {
         setAvatarSeleccionado(sesion.avatar);
       }
@@ -56,8 +41,8 @@ export default function PerfilPage() {
     }
   }, []);
 
-  async function seleccionarAvatar(avatar: string) {
-    if (guardando || !avatars.includes(avatar)) {
+  async function seleccionarAvatar(entrada: string | FormData) {
+    if (guardando || (typeof entrada === "string" && !avatars.includes(entrada))) {
       return;
     }
 
@@ -78,10 +63,10 @@ export default function PerfilPage() {
       const respuesta = await fetch("/api/perfil/avatar", {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
+          ...(typeof entrada === "string" ? { "Content-Type": "application/json" } : {}),
           Authorization: `Bearer ${session.access_token}`,
         },
-        body: JSON.stringify({ avatar }),
+        body: typeof entrada === "string" ? JSON.stringify({ avatar: entrada }) : entrada,
       });
 
       const resultado = await respuesta.json().catch(() => null);
@@ -93,6 +78,7 @@ export default function PerfilPage() {
         return;
       }
 
+      const avatar: string = resultado.avatar;
       setAvatarSeleccionado(avatar);
       localStorage.setItem("avatarSeleccionado", avatar);
 
@@ -115,6 +101,7 @@ export default function PerfilPage() {
       }
 
       setMensaje("Avatar guardado correctamente.");
+      return true;
     } catch (error) {
       console.error("Error guardando el avatar:", error);
       setMensaje("No se pudo guardar el avatar. Inténtalo de nuevo.");
@@ -136,6 +123,9 @@ export default function PerfilPage() {
       )}
 
       <HistorialPersonal />
+
+      <ImagenAvatar avatar={avatarSeleccionado} alt="Avatar actual" className="mb-4 size-20 rounded-full border border-zinc-700 object-cover" />
+      <SubirAvatar guardando={guardando} onGuardar={async (datos) => Boolean(await seleccionarAvatar(datos))} />
 
       <p className="mb-8 text-xl text-zinc-400">
         Selecciona tu avatar

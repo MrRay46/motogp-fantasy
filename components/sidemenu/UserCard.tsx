@@ -1,5 +1,6 @@
 "use client";
 
+import ImagenAvatar from "@/components/perfil/ImagenAvatar";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import AvatarSelectorModal from "@/components/modals/AvatarSelectorModal";
@@ -152,8 +153,8 @@ export default function UserCard() {
             className="group"
             disabled={guardando}
           >
-            <img
-              src={`/avatars/${usuario.avatar}`}
+            <ImagenAvatar
+              avatar={usuario.avatar}
               alt={usuario.usuario}
               className="w-24 h-24 rounded-full object-cover border-4 border-orange-500 transition-transform duration-200 group-hover:scale-105"
             />
