@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { avataresCatalogo, avatarPredeterminado } from "@/lib/avatares";
+import { versionPrivacidad, versionTerminos } from "@/lib/legal";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 
 export async function POST(request: Request) {
@@ -9,6 +10,11 @@ export async function POST(request: Request) {
     // -----------------------------------------
 
     const body = await request.json();
+
+    if (body?.aceptaTerminos !== true || body.versionTerminos !== versionTerminos ||
+        body.versionPrivacidad !== versionPrivacidad) {
+      return NextResponse.json({ error: "Lee y acepta los términos vigentes para crear tu cuenta." }, { status: 400 });
+    }
 
     const usuario =
       typeof body.usuario === "string"
@@ -106,6 +112,13 @@ export async function POST(request: Request) {
         email,
         password,
         email_confirm: true,
+        app_metadata: {
+          registro_legal: {
+            version_terminos: versionTerminos,
+            version_privacidad: versionPrivacidad,
+            aceptado_en: new Date().toISOString(),
+          },
+        },
       });
 
     if (

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { responsableRayongrid, versionPrivacidad, versionTerminos } from "@/lib/legal";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import AvatarPicker from "./AvatarPicker";
@@ -15,6 +17,7 @@ export default function RegisterForm() {
 
   const [avatar, setAvatar] = useState("avatar1.png");
 
+  const [aceptaTerminos, setAceptaTerminos] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -48,6 +51,11 @@ export default function RegisterForm() {
       return;
     }
 
+    if (!aceptaTerminos) {
+      setError("Acepta los términos de uso para crear tu cuenta.");
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -67,6 +75,9 @@ export default function RegisterForm() {
             email: emailLimpio,
             password,
             avatar,
+            aceptaTerminos,
+            versionTerminos,
+            versionPrivacidad,
           }),
         }
       );
@@ -200,6 +211,14 @@ export default function RegisterForm() {
           value={avatar}
           onChange={setAvatar}
         />
+
+        <div className="space-y-3 rounded-xl border border-zinc-700 p-3 text-sm text-zinc-300">
+          <p>Responsable: {responsableRayongrid}. Usamos tus datos para gestionar tu cuenta y las ligas en las que participes. Consulta tus derechos y cómo ejercerlos en la <Link href="/privacidad" target="_blank" rel="noopener noreferrer" className="text-orange-300 underline">política de privacidad</Link>.</p>
+          <div className="flex items-start gap-2">
+            <input id="aceptar-terminos" type="checkbox" className="mt-1" checked={aceptaTerminos} onChange={(event) => setAceptaTerminos(event.target.checked)} />
+            <label htmlFor="aceptar-terminos">Acepto los <Link href="/terminos" target="_blank" rel="noopener noreferrer" className="text-orange-300 underline">términos de uso</Link>.</label>
+          </div>
+        </div>
 
         {error && (
           <div className="bg-red-900/30 border border-red-700 text-red-400 rounded-xl p-4">
