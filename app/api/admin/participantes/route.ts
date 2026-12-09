@@ -29,7 +29,7 @@ export async function GET(request: Request) {
     const { data: usuarioAdmin, error: errorAdmin } =
       await supabaseAdmin
         .from("usuarios")
-        .select("id, activo, liga_actual_id")
+        .select("id, activo, liga_actual_id, super_admin")
         .eq("auth_user_id", authUser.id)
         .maybeSingle();
 
@@ -99,6 +99,7 @@ export async function GET(request: Request) {
     if (usuarioIds.length === 0) {
       return NextResponse.json({
         codigo: liga.codigo,
+        puedeCambiarEstadoGlobal: usuarioAdmin.super_admin === true,
         participantes: [],
       });
     }
@@ -120,6 +121,7 @@ export async function GET(request: Request) {
 
     return NextResponse.json({
       codigo: liga.codigo,
+      puedeCambiarEstadoGlobal: usuarioAdmin.super_admin === true,
       participantes: participantes ?? [],
     });
   } catch (error) {
@@ -159,14 +161,15 @@ export async function POST(request: Request) {
     const { data: usuarioAdmin, error: errorAdmin } =
       await supabaseAdmin
         .from("usuarios")
-        .select("id, activo")
+        .select("id, activo, super_admin")
         .eq("auth_user_id", authUser.id)
         .maybeSingle();
 
     if (
       errorAdmin ||
       !usuarioAdmin ||
-      !usuarioAdmin.activo
+      !usuarioAdmin.activo ||
+      usuarioAdmin.super_admin !== true
     ) {
       return NextResponse.json(
         { error: "Usuario no autorizado." },
@@ -228,11 +231,18 @@ export async function POST(request: Request) {
       );
     }
 
-    const { error: errorUpdate } =
+    if (usuarioId === usuarioAdmin.id) {
+      return NextResponse.json({ error: "No puedes cambiar el estado global de tu propia cuenta." }, { status: 400 });
+    }
+
+    const { data: actualizado, error: errorUpdate } =
       await supabaseAdmin
         .from("usuarios")
         .update({ activo })
-        .eq("id", usuarioId);
+        .eq("id", usuarioId)
+        .eq("super_admin", false)
+        .select("id")
+        .maybeSingle();
 
     if (errorUpdate) {
       console.error("Error actualizando participante:", errorUpdate);
@@ -240,6 +250,10 @@ export async function POST(request: Request) {
         { error: "No se pudo actualizar el participante." },
         { status: 500 }
       );
+    }
+
+    if (!actualizado) {
+      return NextResponse.json({ error: "No puedes cambiar el estado de otra cuenta de SuperAdmin." }, { status: 403 });
     }
 
     return NextResponse.json({

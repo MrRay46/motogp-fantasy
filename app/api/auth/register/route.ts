@@ -52,11 +52,11 @@ export async function POST(request: Request) {
       );
     }
 
-    if (password.length < 4) {
+    if (password.length < 12) {
       return NextResponse.json(
         {
           error:
-            "La contraseña debe tener al menos 4 caracteres.",
+            "La contraseña debe tener al menos 12 caracteres.",
         },
         { status: 400 }
       );

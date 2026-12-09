@@ -44,9 +44,9 @@ export default function RegisterForm() {
       return;
     }
 
-    if (password.length < 4) {
+    if (password.length < 12) {
       setError(
-        "La contraseña debe tener al menos 4 caracteres."
+        "La contraseña debe tener al menos 12 caracteres."
       );
       return;
     }

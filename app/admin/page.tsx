@@ -23,6 +23,7 @@ interface EstadoBonificaciones {
 }
 
 export default function AdminPage() {
+  const [puedeCambiarEstadoGlobal, setPuedeCambiarEstadoGlobal] = useState(false);
   const [participantes, setParticipantes] =
     useState<Participante[]>([]);
 
@@ -83,12 +84,14 @@ export default function AdminPage() {
         );
 
         setParticipantes([]);
+        setPuedeCambiarEstadoGlobal(false);
         setCodigoLiga("");
       } else {
         setCodigoLiga(
           resultadoParticipantes.codigo ?? ""
         );
 
+        setPuedeCambiarEstadoGlobal(resultadoParticipantes.puedeCambiarEstadoGlobal === true);
         setParticipantes(
           resultadoParticipantes.participantes ?? []
         );
@@ -413,23 +416,25 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                <button
-                  onClick={() =>
-                    cambiarEstado(
-                      participante.id,
+                {puedeCambiarEstadoGlobal && (
+                  <button
+                    onClick={() =>
+                      cambiarEstado(
+                        participante.id,
+                        participante.activo
+                      )
+                    }
+                    className={
                       participante.activo
-                    )
-                  }
-                  className={
-                    participante.activo
-                      ? "bg-red-600 hover:bg-red-500 px-5 py-2 rounded-xl font-bold transition"
-                      : "bg-green-600 hover:bg-green-500 px-5 py-2 rounded-xl font-bold transition"
-                  }
-                >
-                  {participante.activo
-                    ? "Desactivar"
-                    : "Activar"}
-                </button>
+                        ? "bg-red-600 hover:bg-red-500 px-5 py-2 rounded-xl font-bold transition"
+                        : "bg-green-600 hover:bg-green-500 px-5 py-2 rounded-xl font-bold transition"
+                    }
+                  >
+                    {participante.activo
+                      ? "Desactivar"
+                      : "Activar"}
+                  </button>
+                )}
               </div>
             ))}
           </div>
