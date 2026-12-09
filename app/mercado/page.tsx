@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-
 import {
   MarketHeader,
   MarketStatus,
@@ -873,7 +871,6 @@ export default function MercadoPage() {
   return (
     <AppLayout>
       <MarketHeader />
-          <Link href="/mercado/borrador" className="mb-5 inline-block rounded-xl border border-zinc-600 px-4 py-2 text-sm font-semibold text-orange-300 hover:bg-zinc-800">Preparar un equipo de prueba</Link>
 
       <MarketStatus
         mercadoAbierto={

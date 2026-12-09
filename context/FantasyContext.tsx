@@ -36,27 +36,6 @@ export type EquipoJugador = {
 };
 
 // =====================================================
-// COMPROBAR SI EL EQUIPO ESTÁ COMPLETO
-// =====================================================
-
-function equipoCompleto(equipo: {
-  fichados: unknown;
-  reserva: unknown;
-  motor: unknown;
-  prediccion_piloto: unknown;
-  prediccion_motor: unknown;
-}): boolean {
-  return (
-    Array.isArray(equipo.fichados) &&
-    equipo.fichados.length === 6 &&
-    equipo.reserva !== null &&
-    equipo.motor !== null &&
-    equipo.prediccion_piloto !== null &&
-    equipo.prediccion_motor !== null
-  );
-}
-
-// =====================================================
 // CONTEXTO
 // =====================================================
 
@@ -194,16 +173,6 @@ export function FantasyProvider({
         resultado?.equipo ?? null;
 
       if (!equipo) {
-        setEquipos({});
-        localStorage.removeItem("equipos");
-        return;
-      }
-
-      if (!equipoCompleto(equipo)) {
-        console.log(
-          "El equipo existente está incompleto; se tratará como una creación inicial."
-        );
-
         setEquipos({});
         localStorage.removeItem("equipos");
         return;
