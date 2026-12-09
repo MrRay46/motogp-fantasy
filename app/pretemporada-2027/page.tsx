@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import temporada from "@/data/temporada-2027.json";
 
@@ -34,32 +34,29 @@ export default function Pretemporada2027() {
   const [mensaje, setMensaje] = useState("");
   const subtotal = seleccion.reduce((total, nombre) => total + (preciosPorPiloto.get(nombre) ?? 0), 0);
 
-  function recuperarBorrador() {
-    const borrador = leerBorrador();
-    if (borrador.length === 0) {
-      setMensaje("No hay pilotos guardados en este navegador.");
-      return;
-    }
-    setSeleccion(borrador);
-    setMensaje("Borrador recuperado.");
-  }
+  useEffect(() => {
+    setSeleccion(leerBorrador());
+  }, []);
 
-  function guardarBorrador() {
+  function guardarBorrador(pilotosElegidos: string[]) {
     try {
-      localStorage.setItem(claveBorrador, JSON.stringify(seleccion));
+      localStorage.setItem(claveBorrador, JSON.stringify(pilotosElegidos));
       setMensaje("Borrador guardado en este navegador.");
     } catch {
-      setMensaje("El navegador no ha permitido guardar el borrador.");
+      setMensaje("No se pudo guardar el borrador. Puedes reintentarlo con el botón.");
     }
   }
 
   function alternarPiloto(nombre: string) {
-    setMensaje("");
-    setSeleccion((actual) => {
-      if (actual.includes(nombre)) return actual.filter((piloto) => piloto !== nombre);
-      if (actual.length >= limitePilotos) return actual;
-      return [...actual, nombre];
-    });
+    const elegido = seleccion.includes(nombre);
+    if (!elegido && seleccion.length >= limitePilotos) return;
+
+    const siguiente = elegido
+      ? seleccion.filter((piloto) => piloto !== nombre)
+      : [...seleccion, nombre];
+
+    setSeleccion(siguiente);
+    guardarBorrador(siguiente);
   }
 
   return (
@@ -76,7 +73,7 @@ export default function Pretemporada2027() {
       <section id="equipo" aria-labelledby="titulo-equipo" className="mb-12">
         <h2 id="titulo-equipo" className="text-2xl font-bold">Prepara tu equipo</h2>
         <p className="mt-2 text-zinc-300">
-          Elige hasta seis pilotos. El borrador se guarda en este navegador.
+          Elige hasta seis pilotos. Cada cambio se guarda automáticamente en este navegador.
           El subtotal solo incluye pilotos. La selección no se inscribe en ninguna liga.
         </p>
 
@@ -91,11 +88,8 @@ export default function Pretemporada2027() {
             </ul>
           )}
           <div className="mt-4 flex flex-wrap gap-3">
-            <button type="button" onClick={guardarBorrador} className="rounded-xl bg-orange-700 px-4 py-2 font-semibold hover:bg-orange-800">
+            <button type="button" onClick={() => guardarBorrador(seleccion)} className="rounded-xl bg-orange-700 px-4 py-2 font-semibold hover:bg-orange-800">
               Guardar borrador
-            </button>
-            <button type="button" onClick={recuperarBorrador} className="rounded-xl border border-zinc-600 px-4 py-2 font-semibold hover:bg-zinc-800">
-              Cargar borrador
             </button>
           </div>
           <p role="status" className="mt-2 text-sm text-zinc-300">{mensaje}</p>
