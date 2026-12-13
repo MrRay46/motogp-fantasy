@@ -1,5 +1,7 @@
 "use client";
 
+import AvisosPerfil from "@/components/AvisosPerfil";
+
 import { useEffect, useState } from "react";
 import HistorialPersonal from "@/components/perfil/HistorialPersonal";
 import ImagenAvatar from "@/components/perfil/ImagenAvatar";
@@ -123,6 +125,7 @@ export default function PerfilPage() {
       )}
 
       <HistorialPersonal />
+      <AvisosPerfil />
 
       <ImagenAvatar avatar={avatarSeleccionado} alt="Avatar actual" className="mb-4 size-20 rounded-full border border-zinc-700 object-cover" />
       <SubirAvatar guardando={guardando} onGuardar={async (datos) => Boolean(await seleccionarAvatar(datos))} />
