@@ -8,6 +8,7 @@ import AppLayout from "@/components/layout/AppLayout";
 import PilotsResults from "@/components/superadmin/PilotsResults";
 import ConstructorsResults from "@/components/superadmin/ConstructorsResults";
 import GrandPrixData from "@/components/superadmin/GrandPrixData";
+import AnuncioTemporada from "@/components/superadmin/AnuncioTemporada";
 import SeasonChampions from "@/components/superadmin/SeasonChampions";
 
 import {
@@ -180,6 +181,7 @@ function SuperAdminContenido() {
       <section className="p-8">
         <h1 className="mb-10 text-5xl font-black">🛠️ SUPERADMIN</h1>
 
+        <AnuncioTemporada />
         <SeasonChampions />
 
         <div className="mb-8 rounded-3xl border border-zinc-700 bg-zinc-900 p-6">
