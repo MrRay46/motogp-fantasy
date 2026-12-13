@@ -16,27 +16,43 @@ self.addEventListener("push", (event) => {
   }));
 });
 
+// La ventana puede estar suspendida o seguir ejecutando la versión anterior.
+function pedirNavegacion(cliente, ruta) {
+  return new Promise((resolve) => {
+    const canal = new MessageChannel();
+    const terminar = (recibido) => {
+      clearTimeout(espera);
+      canal.port1.close();
+      resolve(recibido);
+    };
+    const espera = setTimeout(() => terminar(false), 1200);
+    canal.port1.onmessage = (evento) => terminar(evento.data === ruta);
+    try {
+      cliente.postMessage({ tipo: "abrir-aviso", ruta }, [canal.port2]);
+    } catch {
+      terminar(false);
+    }
+  });
+}
+
 async function abrirAviso(ruta) {
   const destino = new URL(ruta, self.location.origin);
   if (destino.origin !== self.location.origin) return;
 
   const ventanas = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-  const abierta = ventanas.find((cliente) => cliente.url === destino.href)
-    ?? ventanas.find((cliente) => new URL(cliente.url).origin === destino.origin);
-
+  const abierta = ventanas.find((cliente) => new URL(cliente.url).origin === destino.origin);
   if (abierta) {
-    try {
-      await abierta.focus();
-      // En una aplicación de una sola página, la URL del cliente puede estar desactualizada.
-      if ("navigate" in abierta && await abierta.navigate(destino.href)) return;
-    } catch {
-      // La ventana puede haberse cerrado mientras el móvil reanudaba la aplicación.
-    }
+    const foco = abierta.focus().catch(() => null);
+    const recibido = await pedirNavegacion(abierta, destino.pathname);
+    await foco;
+    if (recibido) return;
+    if (abierta.navigate && await abierta.navigate(destino.href).catch(() => null)) return;
   }
 
   const nueva = await self.clients.openWindow(destino.href);
-  if (nueva && nueva.url !== destino.href && "navigate" in nueva) {
-    await nueva.navigate(destino.href);
+  if (nueva && nueva.url !== destino.href) {
+    const recibido = await pedirNavegacion(nueva, destino.pathname);
+    if (!recibido && nueva.navigate) await nueva.navigate(destino.href);
   }
 }
 
