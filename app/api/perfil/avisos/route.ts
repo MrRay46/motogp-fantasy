@@ -1,22 +1,42 @@
+import { createECDH, createHmac, createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { sendNotification, type PushSubscription } from "web-push";
 import { avisos } from "@/lib/avisos";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 
-const tabla = "avisos_piloto";
+const cuentaPiloto = "d2be52564c62c23851ce24e8145518ebe960aeed4f8adda3dba872eb60d8e865";
+const archivo = "dispositivo.json";
+const almacenamiento = supabaseAdmin.storage.from("avisos-piloto");
 
-async function usuarioPiloto(request: Request) {
+function claves() {
+  const secret = process.env.RAYONGRID_SESSION_SECRET;
+  if (!secret) return null;
+  const curva = createECDH("prime256v1");
+  for (let intento = 0; intento < 4; intento++) {
+    const clave = createHmac("sha256", secret).update("rayongrid:web-push:v1:" + intento).digest();
+    try {
+      curva.setPrivateKey(clave);
+      return { privateKey: clave.toString("base64url"), publicKey: curva.getPublicKey("base64url") };
+    } catch {
+      // Una clave fuera del rango de la curva se sustituye de forma determinista.
+    }
+  }
+  return null;
+}
+
+async function esCuentaPiloto(request: Request) {
   const token = request.headers.get("authorization");
-  if (!token?.startsWith("Bearer ") || !process.env.PUSH_PILOT_USER_ID) return null;
+  if (!token?.startsWith("Bearer ")) return false;
   const { data: { user }, error } = await supabaseAdmin.auth.getUser(token.slice(7));
-  if (error || user?.id !== process.env.PUSH_PILOT_USER_ID) return null;
-  return user;
+  return !error && !!user && createHash("sha256").update(user.id).digest("hex") === cuentaPiloto;
+}
+
+function respuesta(datos: object, status = 200) {
+  return NextResponse.json(datos, { status, headers: { "Cache-Control": "no-store" } });
 }
 
 export async function GET(request: Request) {
-  const usuario = await usuarioPiloto(request);
-  return NextResponse.json({ clavePublica: usuario && process.env.PUSH_VAPID_PRIVATE_KEY
-    ? process.env.PUSH_VAPID_PUBLIC_KEY ?? null : null }, { headers: { "Cache-Control": "no-store" } });
+  return respuesta({ clavePublica: await esCuentaPiloto(request) ? claves()?.publicKey ?? null : null });
 }
 
 function validarSuscripcion(valor: unknown): valor is PushSubscription {
@@ -35,58 +55,59 @@ function validarSuscripcion(valor: unknown): valor is PushSubscription {
   }
 }
 
+async function leerSuscripcion() {
+  const { data } = await almacenamiento.download(archivo);
+  const contenido: unknown = data ? JSON.parse(await data.text()) : null;
+  return validarSuscripcion(contenido) ? contenido : null;
+}
+
 export async function POST(request: Request) {
-  const usuario = await usuarioPiloto(request);
-  if (!usuario) return NextResponse.json({ error: "Prueba no habilitada." }, { status: 403 });
+  if (!await esCuentaPiloto(request)) return respuesta({ error: "Prueba no habilitada." }, 403);
+  const vapid = claves();
+  if (!vapid) return respuesta({ error: "Envío no disponible." }, 503);
   const cuerpo = await request.json().catch(() => null);
   const endpoint = cuerpo?.endpoint;
   if (typeof endpoint !== "string" || endpoint.length > 2048) {
-    return NextResponse.json({ error: "Dispositivo no válido." }, { status: 400 });
+    return respuesta({ error: "Dispositivo no válido." }, 400);
   }
-  const filtrar = () => supabaseAdmin.from(tabla);
 
   if (cuerpo.accion === "activar" && validarSuscripcion(cuerpo.suscripcion)
       && cuerpo.suscripcion.endpoint === endpoint) {
-    const { error } = await filtrar().insert({
-      id: 1, auth_user_id: usuario.id, endpoint,
-      suscripcion: { endpoint, keys: cuerpo.suscripcion.keys },
+    const contenido = { endpoint, keys: cuerpo.suscripcion.keys };
+    const { error } = await almacenamiento.upload(archivo, JSON.stringify(contenido), {
+      contentType: "application/json", upsert: false,
     });
-    if (!error) return NextResponse.json({ ok: true });
-    if (error.code !== "23505") return NextResponse.json({ error: "No se pudo activar el dispositivo." }, { status: 503 });
-    const { data } = await filtrar().select("id").eq("auth_user_id", usuario.id).eq("endpoint", endpoint).maybeSingle();
-    if (data) return NextResponse.json({ ok: true });
-    return NextResponse.json({ error: "Ya hay otro dispositivo activo para la prueba." }, { status: 409 });
+    if (!error) return respuesta({ ok: true });
+    const existente = await leerSuscripcion();
+    if (existente?.endpoint === endpoint) return respuesta({ ok: true });
+    if (existente) return respuesta({ error: "Ya hay otro dispositivo activo para la prueba." }, 409);
+    return respuesta({ error: "No se pudo activar el dispositivo." }, 503);
   }
 
+  const suscripcion = await leerSuscripcion();
   if (cuerpo.accion === "desactivar") {
-    const { error } = await filtrar().delete().eq("auth_user_id", usuario.id).eq("endpoint", endpoint);
-    return error ? NextResponse.json({ error: "No se pudo desactivar el dispositivo." }, { status: 503 })
-      : NextResponse.json({ ok: true });
+    if (suscripcion?.endpoint !== endpoint) return respuesta({ ok: true });
+    const { error } = await almacenamiento.remove([archivo]);
+    return error ? respuesta({ error: "No se pudo desactivar el dispositivo." }, 503) : respuesta({ ok: true });
   }
 
   const tipo = cuerpo.tipo;
   if (cuerpo.accion !== "prueba" || typeof tipo !== "string" || !Object.hasOwn(avisos, tipo)) {
-    return NextResponse.json({ error: "Aviso no válido." }, { status: 400 });
+    return respuesta({ error: "Aviso no válido." }, 400);
   }
-  const { data, error } = await filtrar().select("suscripcion").eq("auth_user_id", usuario.id).eq("endpoint", endpoint).maybeSingle();
-  if (error || !data || !validarSuscripcion(data.suscripcion)) {
-    return NextResponse.json({ error: "Activa los avisos en este dispositivo." }, { status: 409 });
-  }
-  const publicKey = process.env.PUSH_VAPID_PUBLIC_KEY;
-  const privateKey = process.env.PUSH_VAPID_PRIVATE_KEY;
-  if (!publicKey || !privateKey) return NextResponse.json({ error: "Envío no disponible." }, { status: 503 });
+  if (suscripcion?.endpoint !== endpoint) return respuesta({ error: "Activa los avisos en este dispositivo." }, 409);
+
   const aviso = avisos[tipo as keyof typeof avisos];
   try {
-    await sendNotification(data.suscripcion, JSON.stringify({
+    await sendNotification(suscripcion, JSON.stringify({
       ...aviso, titulo: "Prueba · " + aviso.titulo,
-    }), { vapidDetails: { subject: "mailto:rayongrid.app@gmail.com", publicKey, privateKey }, TTL: 300, timeout: 5000 });
-    return NextResponse.json({ ok: true });
+    }), { vapidDetails: { subject: "mailto:rayongrid.app@gmail.com", ...vapid }, TTL: 300, timeout: 5000 });
+    return respuesta({ ok: true });
   } catch (fallo) {
     const estado = (fallo as { statusCode?: number }).statusCode;
     if (estado === 410 || estado === 404) {
-      await filtrar().delete().eq("auth_user_id", usuario.id).eq("endpoint", endpoint);
-      return NextResponse.json({ error: "La suscripción ha caducado. Desactiva los avisos y vuelve a activarlos." }, { status: 410 });
+      return respuesta({ error: "La suscripción ha caducado. Desactiva los avisos y vuelve a activarlos." }, 410);
     }
-    return NextResponse.json({ error: "El servicio de avisos no aceptó el envío." }, { status: 502 });
+    return respuesta({ error: "El servicio de avisos no aceptó el envío." }, 502);
   }
 }

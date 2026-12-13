@@ -12,7 +12,6 @@ export default function AvisosPerfil() {
   const [ocupado, setOcupado] = useState(false);
 
   useEffect(() => {
-    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return;
     let vigente = true;
     async function preparar() {
       const { data: { session } } = await supabase.auth.getSession();
@@ -22,6 +21,10 @@ export default function AvisosPerfil() {
       if (!respuesta.ok) return;
       const { clavePublica } = await respuesta.json();
       if (!clavePublica || !vigente) return;
+      if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+        setMensaje("Para activar los avisos, abre RayonGrid desde su icono en la pantalla de inicio del móvil.");
+        return;
+      }
       await navigator.serviceWorker.register("/avisos-sw.js");
       const registro = await navigator.serviceWorker.ready;
       const existente = await registro.pushManager.getSubscription();

@@ -1,10 +1,9 @@
-create table if not exists public.avisos_piloto (
-  id integer primary key check (id = 1),
-  auth_user_id uuid not null references auth.users(id) on delete cascade,
-  endpoint text not null,
-  suscripcion jsonb not null
-);
+-- La suscripción del piloto se gestiona desde la API autenticada.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('avisos-piloto', 'avisos-piloto', false, 8192, array['application/json'])
+on conflict (id) do nothing;
 
-alter table public.avisos_piloto enable row level security;
-revoke all on public.avisos_piloto from public, anon, authenticated;
-grant select, insert, delete on public.avisos_piloto to service_role;
+create policy "El piloto push se gestiona en el servidor"
+on storage.objects as restrictive for all to anon, authenticated
+using (bucket_id <> 'avisos-piloto')
+with check (bucket_id <> 'avisos-piloto');
