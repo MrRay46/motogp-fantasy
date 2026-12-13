@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabase";
 export default function AvisosPerfil() {
   const [config, setConfig] = useState<{ token: string; clave: string; registro: ServiceWorkerRegistration } | null>(null);
   const [suscripcion, setSuscripcion] = useState<PushSubscription | null>(null);
-  const [tipo, setTipo] = useState<keyof typeof avisos>("temporada");
+  const [tipo, setTipo] = useState<keyof typeof avisos>("mercado");
   const [mensaje, setMensaje] = useState("");
   const [ocupado, setOcupado] = useState(false);
 
@@ -25,7 +25,7 @@ export default function AvisosPerfil() {
         setMensaje("Para activar los avisos, abre RayonGrid desde su icono en la pantalla de inicio del móvil.");
         return;
       }
-      await navigator.serviceWorker.register("/avisos-sw.js");
+      await navigator.serviceWorker.register("/avisos-sw.js", { updateViaCache: "none" });
       const registro = await navigator.serviceWorker.ready;
       const existente = await registro.pushManager.getSubscription();
       if (!vigente) return;
