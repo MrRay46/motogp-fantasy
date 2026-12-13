@@ -67,7 +67,7 @@ export default function AvisosPerfil() {
   return (
     <section className="my-6 rounded-xl border border-zinc-700 bg-zinc-900 p-4">
       <h2 className="text-lg font-bold">Avisos en el móvil</h2>
-      <p className="mt-1 text-sm text-zinc-300">Recibe un aviso cuando empiece la temporada 2027.</p>
+      <p className="mt-1 text-sm text-zinc-300">Recibe avisos de inicio de temporada, apertura y cierre del mercado, noticias del Paddock y puntos de cada GP.</p>
       {config && <button type="button" disabled={ocupado} onClick={cambiar}
         className="mt-3 rounded-lg bg-orange-700 px-4 py-3 font-semibold text-white disabled:opacity-50">
         {activo ? "Desactivar avisos" : "Activar avisos"}

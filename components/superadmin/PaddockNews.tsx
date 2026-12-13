@@ -85,6 +85,8 @@ export default function PaddockNews() {
   const [pilotoId, setPilotoId] = useState<number | null>(null);
   const [titulo, setTitulo] = useState("");
   const [contenido, setContenido] = useState("");
+  const [enviarNotificacion, setEnviarNotificacion] = useState(false);
+  const [avisarAlPublicar, setAvisarAlPublicar] = useState<number[]>([]);
   const [visible, setVisible] = useState(true);
   const [editandoId, setEditandoId] = useState<number | null>(null);
   const [cargando, setCargando] = useState(true);
@@ -181,6 +183,7 @@ export default function PaddockNews() {
     setTitulo("");
     setContenido("");
     setVisible(true);
+    setEnviarNotificacion(false);
     setEditandoId(null);
     setMensaje("");
   }
@@ -232,6 +235,7 @@ export default function PaddockNews() {
         contenido: contenido.trim(),
         visible,
         piloto_id: pilotoId,
+        enviarNotificacion: visible && enviarNotificacion,
       };
 
       if (editandoId !== null) {
@@ -261,6 +265,7 @@ export default function PaddockNews() {
 
   function editarNoticia(noticia: Noticia) {
     setEditandoId(noticia.id);
+    setEnviarNotificacion(false);
     setTipo(noticia.tipo);
     setPilotoId(noticia.piloto_id);
     setTitulo(noticia.titulo);
@@ -286,7 +291,9 @@ export default function PaddockNews() {
       await enviarNoticia("PATCH", {
         id: noticia.id,
         visible: nuevaVisibilidad,
+        enviarNotificacion: nuevaVisibilidad && avisarAlPublicar.includes(noticia.id),
       });
+      setAvisarAlPublicar(ids => ids.filter(id => id !== noticia.id));
 
       setNoticias((actuales) =>
         actuales.map((item) =>
@@ -460,6 +467,14 @@ export default function PaddockNews() {
               />
               <span className="text-white">Publicar noticia</span>
             </label>
+            {visible && (editandoId === null || !noticias.find(item => item.id === editandoId)?.visible) && (
+              <label className="mt-4 flex cursor-pointer items-center gap-3">
+                <input type="checkbox" checked={enviarNotificacion}
+                  onChange={event => setEnviarNotificacion(event.target.checked)}
+                  className="h-5 w-5 accent-red-600" />
+                Enviar notificación
+              </label>
+            )}
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -564,6 +579,16 @@ export default function PaddockNews() {
                       ✏️ Editar
                     </button>
 
+                    {!noticia.visible && (
+                      <label className="flex items-center gap-2">
+                        <input type="checkbox" checked={avisarAlPublicar.includes(noticia.id)}
+                          onChange={event => {
+                            const marcado = event.target.checked;
+                            setAvisarAlPublicar(ids => marcado ? [...ids, noticia.id] : ids.filter(id => id !== noticia.id));
+                          }} className="size-5 accent-red-600" />
+                        Enviar notificación
+                      </label>
+                    )}
                     <button
                       type="button"
                       onClick={() => void cambiarVisibilidad(noticia)}

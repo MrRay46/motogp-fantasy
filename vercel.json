@@ -1,0 +1,12 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/mercado",
+      "schedule": "0 23 * * *"
+    },
+    {
+      "path": "/api/cron/mercado-verano",
+      "schedule": "0 22 * * *"
+    }
+  ]
+}

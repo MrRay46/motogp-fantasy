@@ -1,4 +1,8 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
+import { anunciarUnaVez } from "@/lib/enviarAviso";
+import { avisos } from "@/lib/avisos";
+
+export const maxDuration = 60;
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { procesarGranPremio } from "@/lib/fantasy/procesarGranPremio";
 
@@ -127,6 +131,14 @@ export async function POST(request: Request) {
     // -----------------------------------------
     // RESPUESTA
     // -----------------------------------------
+
+    const gp = resultado.granPremio;
+    after(async () => {
+      await anunciarUnaVez("gp-" + gp.temporada + "-" + gp.id, {
+        ...avisos.puntos,
+        titulo: "Puntos calculados · " + gp.nombre,
+      });
+    });
 
     return NextResponse.json(
       {

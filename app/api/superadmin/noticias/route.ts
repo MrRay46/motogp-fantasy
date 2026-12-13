@@ -1,5 +1,16 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
+import { anunciarUnaVez } from "@/lib/enviarAviso";
+import { avisos } from "@/lib/avisos";
+
+export const maxDuration = 60;
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
+
+function avisarPublicacion(noticia: { id: number; titulo: string; visible: boolean | null }) {
+  if (!noticia.visible) return;
+  after(async () => {
+    await anunciarUnaVez("noticia-" + noticia.id, { ...avisos.paddock, texto: noticia.titulo });
+  });
+}
 
 const TIPOS_NOTICIA = [
   "motogp",
@@ -254,6 +265,7 @@ export async function POST(request: Request) {
       return errorJson("No se ha podido crear la noticia.", 500);
     }
 
+    if (valor.enviarNotificacion === true) avisarPublicacion(data);
     return NextResponse.json({ noticia: data });
   } catch (error) {
     console.error("Error en POST de noticias:", error);
@@ -349,6 +361,13 @@ export async function PATCH(request: Request) {
       return errorJson("No se han enviado cambios para guardar.", 400);
     }
 
+    let publicarConAviso = false;
+    if (valor.enviarNotificacion === true && valor.visible === true) {
+      const anterior = await supabaseAdmin.from("noticias").select("visible").eq("id", id).maybeSingle();
+      if (anterior.error) return errorJson("No se pudo consultar la publicación.", 500);
+      publicarConAviso = !!anterior.data && anterior.data.visible !== true;
+    }
+
     const { data, error } = await supabaseAdmin
       .from("noticias")
       .update(actualizacion)
@@ -378,6 +397,7 @@ export async function PATCH(request: Request) {
       return errorJson("No se ha encontrado la noticia.", 404);
     }
 
+    if (publicarConAviso) avisarPublicacion(data);
     return NextResponse.json({ noticia: data });
   } catch (error) {
     console.error("Error en PATCH de noticias:", error);
