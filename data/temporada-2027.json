@@ -279,8 +279,8 @@
         {
           "nombre": "Pedro Acosta",
           "idLocal2026": 2,
-          "foto": "/pilotos/pedro acosta.webp",
-          "miniatura": "/pilotos miniaturas/pedro acosta.png",
+          "foto": "/pilotos/2027/pedro acosta.webp",
+          "miniatura": "/pilotos miniaturas/2027/pedro acosta.png",
           "precio": 43,
           "puntos": 0,
           "puntosGP": 0
@@ -288,8 +288,8 @@
         {
           "nombre": "Raúl Fernández",
           "idLocal2026": 16,
-          "foto": "/pilotos/raul fernandez.webp",
-          "miniatura": "/pilotos miniaturas/raul fernandez.png",
+          "foto": "/pilotos/2027/raul fernandez.webp",
+          "miniatura": "/pilotos miniaturas/2027/raul fernandez.png",
           "precio": 34,
           "puntos": 0,
           "puntosGP": 0
@@ -313,8 +313,8 @@
         {
           "nombre": "Francesco Bagnaia",
           "idLocal2026": 21,
-          "foto": "/pilotos/francesco bagnaia.webp",
-          "miniatura": "/pilotos miniaturas/francesco bagnaia.png",
+          "foto": "/pilotos/2027/francesco bagnaia.webp",
+          "miniatura": "/pilotos miniaturas/2027/francesco bagnaia.png",
           "precio": 29,
           "puntos": 0,
           "puntosGP": 0
@@ -329,8 +329,8 @@
         {
           "nombre": "Jorge Martín",
           "idLocal2026": 12,
-          "foto": "/pilotos/jorge martin.webp",
-          "miniatura": "/pilotos miniaturas/jorge martin.png",
+          "foto": "/pilotos/2027/jorge martin.webp",
+          "miniatura": "/pilotos miniaturas/2027/jorge martin.png",
           "precio": 37,
           "puntos": 0,
           "puntosGP": 0
@@ -338,8 +338,8 @@
         {
           "nombre": "Ai Ogura",
           "idLocal2026": 7,
-          "foto": "/pilotos/ai ogura.webp",
-          "miniatura": "/pilotos miniaturas/ai ogura.png",
+          "foto": "/pilotos/2027/ai ogura.webp",
+          "miniatura": "/pilotos miniaturas/2027/ai ogura.png",
           "precio": 30,
           "puntos": 0,
           "puntosGP": 0
@@ -354,8 +354,8 @@
         {
           "nombre": "Joan Mir",
           "idLocal2026": 10,
-          "foto": "/pilotos/joan mir.webp",
-          "miniatura": "/pilotos miniaturas/joan mir.png",
+          "foto": "/pilotos/2027/joan mir.webp",
+          "miniatura": "/pilotos miniaturas/2027/joan mir.png",
           "precio": 17,
           "puntos": 0,
           "puntosGP": 0
@@ -363,8 +363,8 @@
         {
           "nombre": "Daniel Holgado",
           "idLocal2026": null,
-          "foto": "/pilotos/daniel holgado.webp",
-          "miniatura": "/pilotos miniaturas/daniel holgado.png",
+          "foto": "/pilotos/2027/daniel holgado.webp",
+          "miniatura": "/pilotos miniaturas/2027/daniel holgado.png",
           "precio": 14,
           "puntos": 0,
           "puntosGP": 0
@@ -379,8 +379,8 @@
         {
           "nombre": "Álex Márquez",
           "idLocal2026": 13,
-          "foto": "/pilotos/alex marquez.webp",
-          "miniatura": "/pilotos miniaturas/alex marquez.png",
+          "foto": "/pilotos/2027/alex marquez.webp",
+          "miniatura": "/pilotos miniaturas/2027/alex marquez.png",
           "precio": 28,
           "puntos": 0,
           "puntosGP": 0
@@ -388,8 +388,8 @@
         {
           "nombre": "Fabio Di Giannantonio",
           "idLocal2026": 17,
-          "foto": "/pilotos/fabio digiannantonio.webp",
-          "miniatura": "/pilotos miniaturas/fabio digiannantonio.png",
+          "foto": "/pilotos/2027/fabio digiannantonio.webp",
+          "miniatura": "/pilotos miniaturas/2027/fabio digiannantonio.png",
           "precio": 32,
           "puntos": 0,
           "puntosGP": 0
@@ -404,8 +404,8 @@
         {
           "nombre": "Fabio Quartararo",
           "idLocal2026": 6,
-          "foto": "/pilotos/fabio quartararo.webp",
-          "miniatura": "/pilotos miniaturas/fabio quartararo.png",
+          "foto": "/pilotos/2027/fabio quartararo.webp",
+          "miniatura": "/pilotos miniaturas/2027/fabio quartararo.png",
           "precio": 21,
           "puntos": 0,
           "puntosGP": 0
@@ -413,8 +413,8 @@
         {
           "nombre": "Diogo Moreira",
           "idLocal2026": 8,
-          "foto": "/pilotos/diogo moreira.webp",
-          "miniatura": "/pilotos miniaturas/diogo moreira.png",
+          "foto": "/pilotos/2027/diogo moreira.webp",
+          "miniatura": "/pilotos miniaturas/2027/diogo moreira.png",
           "precio": 18,
           "puntos": 0,
           "puntosGP": 0
@@ -454,8 +454,8 @@
         {
           "nombre": "Enea Bastianini",
           "idLocal2026": 20,
-          "foto": "/pilotos/enea bastianini.webp",
-          "miniatura": "/pilotos miniaturas/enea bastianini.png",
+          "foto": "/pilotos/2027/enea bastianini.webp",
+          "miniatura": "/pilotos miniaturas/2027/enea bastianini.png",
           "precio": 24,
           "puntos": 0,
           "puntosGP": 0
@@ -470,8 +470,8 @@
         {
           "nombre": "Luca Marini",
           "idLocal2026": 15,
-          "foto": "/pilotos/luca marini.webp",
-          "miniatura": "/pilotos miniaturas/luca marini.png",
+          "foto": "/pilotos/2027/luca marini.webp",
+          "miniatura": "/pilotos miniaturas/2027/luca marini.png",
           "precio": 20,
           "puntos": 0,
           "puntosGP": 0
@@ -479,8 +479,8 @@
         {
           "nombre": "Senna Agius",
           "idLocal2026": null,
-          "foto": "/pilotos/senna agius.webp",
-          "miniatura": "/pilotos miniaturas/senna agius.png",
+          "foto": "/pilotos/2027/senna agius.webp",
+          "miniatura": "/pilotos miniaturas/2027/senna agius.png",
           "precio": 13,
           "puntos": 0,
           "puntosGP": 0
@@ -495,8 +495,8 @@
         {
           "nombre": "Fermín Aldeguer",
           "idLocal2026": 14,
-          "foto": "/pilotos/fermin aldeguer.webp",
-          "miniatura": "/pilotos miniaturas/fermin aldeguer.png",
+          "foto": "/pilotos/2027/fermin aldeguer.webp",
+          "miniatura": "/pilotos miniaturas/2027/fermin aldeguer.png",
           "precio": 22,
           "puntos": 0,
           "puntosGP": 0
@@ -504,8 +504,8 @@
         {
           "nombre": "Nicolò Bulega",
           "idLocal2026": null,
-          "foto": "/pilotos/nicolo bulega.webp",
-          "miniatura": "/pilotos miniaturas/nicolo bulega.png",
+          "foto": "/pilotos/2027/nicolo bulega.webp",
+          "miniatura": "/pilotos miniaturas/2027/nicolo bulega.png",
           "precio": 17,
           "puntos": 0,
           "puntosGP": 0
@@ -529,8 +529,8 @@
         {
           "nombre": "Izan Guevara",
           "idLocal2026": null,
-          "foto": "/pilotos/izan guevara.webp",
-          "miniatura": "/pilotos miniaturas/izan guevara.png",
+          "foto": "/pilotos/2027/izan guevara.webp",
+          "miniatura": "/pilotos miniaturas/2027/izan guevara.png",
           "precio": 15,
           "puntos": 0,
           "puntosGP": 0
