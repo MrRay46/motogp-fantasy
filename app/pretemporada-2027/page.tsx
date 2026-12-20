@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import temporada from "@/data/temporada-2027.json";
 
@@ -30,6 +30,8 @@ function leerBorrador(): string[] {
 }
 
 export default function Pretemporada2027() {
+  const visor = useRef<HTMLDialogElement>(null);
+  const [retrato, setRetrato] = useState<(typeof pilotos)[number] | null>(null);
   const [seleccion, setSeleccion] = useState<string[]>([]);
   const [mensaje, setMensaje] = useState("");
   const subtotal = seleccion.reduce((total, nombre) => total + (preciosPorPiloto.get(nombre) ?? 0), 0);
@@ -106,20 +108,33 @@ export default function Pretemporada2027() {
               <ul className="grid gap-2">
                 {equipo.pilotos.map((piloto) => {
                   const elegido = seleccion.includes(piloto.nombre);
+                  const id = "piloto-" + piloto.nombre.replaceAll(" ", "-");
                   return (
-                    <li key={piloto.nombre}>
-                      <label className="flex min-h-11 items-center gap-3 rounded-xl bg-zinc-800 p-2 has-disabled:opacity-60">
-                        <input
-                          type="checkbox"
-                          checked={elegido}
-                          disabled={!elegido && seleccion.length >= limitePilotos}
-                          onChange={() => alternarPiloto(piloto.nombre)}
-                          className="size-4 shrink-0 accent-orange-500"
-                        />
-                        {piloto.miniatura && (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={piloto.miniatura} alt="" width={40} height={40} loading="lazy" className="size-10 shrink-0 object-contain" />
-                        )}
+                    <li key={piloto.nombre} className="flex min-h-11 items-center gap-2 rounded-xl bg-zinc-800 p-2">
+                      <input
+                        id={id}
+                        type="checkbox"
+                        checked={elegido}
+                        disabled={!elegido && seleccion.length >= limitePilotos}
+                        onChange={() => alternarPiloto(piloto.nombre)}
+                        className="peer size-4 shrink-0 accent-orange-500 disabled:opacity-60"
+                      />
+                      {piloto.miniatura && (
+                        <button
+                          type="button"
+                          aria-label={`Ampliar foto de ${piloto.nombre}`}
+                          aria-haspopup="dialog"
+                          className="size-11 shrink-0 cursor-zoom-in rounded-lg hover:bg-zinc-700 focus-visible:outline-orange-400"
+                          onClick={() => {
+                            setRetrato(piloto);
+                            visor.current?.showModal();
+                          }}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={piloto.miniatura} alt="" width={44} height={44} loading="lazy" className="size-full object-contain" />
+                        </button>
+                      )}
+                      <label htmlFor={id} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 peer-disabled:opacity-60">
                         <span className="min-w-0 flex-1 wrap-break-word">{piloto.nombre}</span>
                         <span className="shrink-0 text-sm font-semibold text-orange-300">{piloto.precio} M</span>
                       </label>
@@ -131,6 +146,34 @@ export default function Pretemporada2027() {
           ))}
         </div>
       </section>
+
+      <dialog
+        ref={visor}
+        aria-labelledby="nombre-retrato"
+        className="m-auto w-[calc(100%-2rem)] max-w-[600px] rounded-2xl border border-zinc-700 bg-zinc-900 p-0 text-white backdrop:bg-black/80"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        onClose={() => setRetrato(null)}
+      >
+        <div>
+          <div className="flex items-center justify-between gap-2 p-3 pl-5">
+            <h2 id="nombre-retrato" className="text-xl font-bold">{retrato?.nombre}</h2>
+            <button
+              type="button"
+              aria-label="Cerrar foto"
+              onClick={() => visor.current?.close()}
+              className="size-11 shrink-0 rounded-full bg-zinc-800 text-2xl hover:bg-zinc-700"
+            >
+              &times;
+            </button>
+          </div>
+          {retrato && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={retrato.foto} alt={retrato.nombre} width={600} height={400} className="max-h-[calc(100dvh-7rem)] w-full object-contain" />
+          )}
+        </div>
+      </dialog>
 
       <section id="calendario" aria-labelledby="titulo-calendario">
         <h2 id="titulo-calendario" className="text-2xl font-bold">Calendario 2027</h2>
