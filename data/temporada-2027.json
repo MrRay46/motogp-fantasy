@@ -459,6 +459,15 @@
           "precio": 24,
           "puntos": 0,
           "puntosGP": 0
+        },
+        {
+          "nombre": "Manuel González",
+          "idLocal2026": null,
+          "foto": "/pilotos/2027/manuel gonzalez.webp",
+          "miniatura": "/pilotos miniaturas/2027/manuel gonzalez.png",
+          "precio": 21,
+          "puntos": 0,
+          "puntosGP": 0
         }
       ],
       "logoEquipo": "/equipos/Trackhouse MotoGP Team.png"
